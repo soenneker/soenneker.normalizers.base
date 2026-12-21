@@ -42,7 +42,8 @@ public abstract class BaseNormalizer<TInput, TOutput> : IBaseNormalizer<TInput, 
     /// <param name="ex">The exception that was thrown during normalization.</param>
     protected virtual void OnNormalizationFailed(TInput input, Exception ex)
     {
-        _logger?.LogError(ex, "Normalization failed for input type {InputType}", typeof(TInput).FullName);
+        if (_logger?.IsEnabled(LogLevel.Error) == true)
+            _logger.LogError(ex, "Normalization failed for input type {InputType}", typeof(TInput).FullName);
     }
 
     /// <summary>
